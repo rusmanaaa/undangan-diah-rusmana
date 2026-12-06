@@ -832,3 +832,435 @@ a:focus-visible {
     font-size: 2rem;
   }
 }
+
+
+/* ========================================
+   ANIMASI SAAT HALAMAN DIGESER
+======================================== */
+
+/* ========================================
+   14. ANIMASI INTERAKTIF SELURUH UNDANGAN
+======================================== */
+
+/* Elemen muncul dari bawah saat terlihat */
+#invitation .reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(35px);
+  transition:
+    opacity 0.8s ease,
+    transform 0.8s ease;
+}
+
+#invitation .reveal-on-scroll.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Sampul: judul dan tombol muncul dengan lembut */
+.cover-content {
+  animation: coverAppear 1.2s ease both;
+}
+
+@keyframes coverAppear {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Foto mempelai */
+#invitation .couple-container .person:first-child {
+  transition-delay: 0.1s;
+}
+
+#invitation .couple-container .person:last-child {
+  transition-delay: 0.3s;
+}
+
+/* Kartu acara dan amplop digital */
+#invitation .event-card,
+#invitation .gift-card {
+  transition:
+    transform 0.4s ease,
+    box-shadow 0.4s ease;
+}
+
+#invitation .event-card:hover,
+#invitation .gift-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 15px 35px rgba(79, 60, 35, 0.14);
+}
+
+/* Galeri foto */
+#invitation .gallery img {
+  transition:
+    transform 0.45s ease,
+    box-shadow 0.45s ease;
+}
+
+#invitation .gallery img:hover {
+  transform: scale(1.035);
+  box-shadow: 0 14px 30px rgba(79, 60, 35, 0.15);
+}
+
+/* Tombol interaktif */
+#invitation .button {
+  transition:
+    transform 0.3s ease,
+    background-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+#invitation .button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 7px 18px rgba(79, 60, 35, 0.12);
+}
+
+#invitation .button:active {
+  transform: scale(0.97);
+}
+
+/* Efek saat pengunjung menyentuh foto di HP */
+@media (hover: none) {
+  #invitation .gallery img:active {
+    transform: scale(0.98);
+  }
+}
+
+/* Pengguna yang memilih gerakan minimal */
+@media (prefers-reduced-motion: reduce) {
+  #invitation .reveal-on-scroll,
+  #invitation .gallery img,
+  #invitation .event-card,
+  #invitation .gift-card,
+  #invitation .button {
+    transition: none !important;
+    animation: none !important;
+    transform: none !important;
+  }
+
+  #invitation .reveal-on-scroll {
+    opacity: 1;
+  }
+}
+
+
+/* Foto mempelai bergerak dari samping */
+.couple-container .person:first-child {
+  transition-delay: 0.1s;
+}
+
+.couple-container .person:last-child {
+  transition-delay: 0.3s;
+}
+
+/* Foto galeri sedikit membesar saat disentuh */
+.gallery img {
+  transition:
+    transform 0.4s ease,
+    box-shadow 0.4s ease;
+}
+
+.gallery img:hover {
+  transform: scale(1.03);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+}
+
+/* Kartu acara memiliki transisi lembut */
+.event-card {
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.event-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.08);
+}
+
+/* Hormati pengaturan pengguna yang mengurangi animasi */
+@media (prefers-reduced-motion: reduce) {
+  .reveal-on-scroll,
+  .gallery img,
+  .event-card {
+    transition: none;
+    transform: none;
+  }
+
+  .reveal-on-scroll {
+    opacity: 1;
+  }
+}
+
+
+/* ========================================
+   15. ANIMASI PEMBUKAAN UNDANGAN
+======================================== */
+
+/* Sampul saat mulai ditutup */
+.cover.cover-closing {
+  pointer-events: none;
+  animation: coverClosing 0.9s ease forwards;
+}
+
+@keyframes coverClosing {
+  0% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(-35px) scale(0.98);
+  }
+}
+
+/* Halaman utama saat pertama kali dibuka */
+#invitation.invitation-opening {
+  animation: invitationOpening 1.2s ease both;
+}
+
+@keyframes invitationOpening {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Kurangi gerakan jika pengunjung memilih gerakan minimal */
+@media (prefers-reduced-motion: reduce) {
+  .cover.cover-closing,
+  #invitation.invitation-opening {
+    animation-duration: 0.01ms;
+  }
+}
+
+
+/* ========================================
+   15. ANIMASI PEMBUKAAN UNDANGAN
+======================================== */
+
+/* Animasi sampul saat tombol Buka Undangan diklik */
+.cover.cover-closing {
+  pointer-events: none;
+  animation: coverClosing 0.9s ease forwards;
+}
+
+/* Sampul memudar dan bergerak ke atas */
+@keyframes coverClosing {
+  0% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(-35px) scale(0.98);
+  }
+}
+
+/* Animasi halaman utama saat undangan dibuka */
+#invitation.invitation-opening {
+  animation: invitationOpening 1.2s ease both;
+}
+
+/* Halaman utama muncul perlahan dari bawah */
+@keyframes invitationOpening {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Menghormati pengaturan gerakan minimal pengguna */
+@media (prefers-reduced-motion: reduce) {
+  .cover.cover-closing,
+  #invitation.invitation-opening {
+    animation-duration: 0.01ms;
+  }
+}
+
+
+/* ========================================
+   16. ANIMASI NAMA MEMPELAI
+======================================== */
+
+
+/* ========================================
+   16. ANIMASI NAMA MEMPELAI
+======================================== */
+
+#coverNames .name-animate,
+#coverNames .name-ampersand {
+  display: inline-block;
+  opacity: 0;
+  animation: nameAppear 0.8s ease forwards;
+}
+
+#coverNames .name-first {
+  animation-delay: 0.3s;
+}
+
+#coverNames .name-ampersand {
+  animation-delay: 0.8s;
+}
+
+#coverNames .name-second {
+  animation-delay: 1.3s;
+}
+
+@keyframes nameAppear {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #coverNames .name-animate,
+  #coverNames .name-ampersand {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
+
+
+/* ========================================
+   17. ANIMASI FOTO GALERI
+======================================== */
+
+.gallery .gallery-reveal {
+  opacity: 0;
+  transform: translateY(35px) scale(0.97);
+  transition:
+    opacity 0.8s ease,
+    transform 0.8s ease;
+  will-change: opacity, transform;
+}
+
+.gallery .gallery-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* Jeda animasi setiap foto */
+.gallery .gallery-reveal:nth-child(1) {
+  transition-delay: 0.05s;
+}
+
+.gallery .gallery-reveal:nth-child(2) {
+  transition-delay: 0.2s;
+}
+
+.gallery .gallery-reveal:nth-child(3) {
+  transition-delay: 0.35s;
+}
+
+.gallery .gallery-reveal:nth-child(4) {
+  transition-delay: 0.5s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gallery .gallery-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+
+/* ========================================
+   18. ANIMASI KARTU AKAD DAN RESEPSI
+======================================== */
+
+#invitation .event-card {
+  opacity: 0;
+  transform: translateY(30px);
+  transition:
+    opacity 0.8s ease,
+    transform 0.8s ease;
+}
+
+#invitation .event-card.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+#invitation .events .event-card:nth-child(1) {
+  transition-delay: 0.1s;
+}
+
+#invitation .events .event-card:nth-child(2) {
+  transition-delay: 0.3s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #invitation .event-card {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+
+/* ========================================
+   19. EFEK HOVER ELEGAN FOTO GALERI
+======================================== */
+
+.gallery img {
+  cursor: pointer;
+  transition:
+    transform 0.45s ease,
+    box-shadow 0.45s ease,
+    filter 0.45s ease;
+  transform-origin: center center;
+}
+
+/* Efek saat kursor diarahkan ke foto */
+@media (hover: hover) and (pointer: fine) {
+  .gallery img:hover {
+    transform: scale(1.04);
+    box-shadow: 0 12px 28px rgba(80, 60, 40, 0.18);
+    filter: brightness(1.04);
+    position: relative;
+    z-index: 2;
+  }
+}
+
+/* Efek sentuhan pada perangkat layar sentuh */
+.gallery img:active {
+  filter: brightness(1.03);
+}
+
+/* Hormati preferensi pengurangan gerakan */
+@media (prefers-reduced-motion: reduce) {
+  .gallery img {
+    transition: none;
+  }
+
+  .gallery img:hover,
+  .gallery img:active {
+    transform: none;
+    filter: none;
+  }
+}
