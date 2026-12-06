@@ -1,21 +1,35 @@
 
 /* ========================================
    1. DATA UNDANGAN
-   Ubah data di bagian ini sesuai kebutuhan.
+   Ubah nama setiap bagian secara terpisah.
 ======================================== */
 
 const CONFIG = {
-  namaWanita: "Diah",
+  // NAMA PADA COVER
+  namaCoverWanita: "Diah",
+  namaCoverPria: "Rusmana",
+
+  // NAMA PADA PEMBUKA ISI UNDANGAN
+  namaPembukaWanita: "Diah Choiriah",
+  namaPembukaPria: "Rusmana",
+
+  // NAMA PADA BAGIAN KEDUA MEMPELAI
+  namaWanita: "Diah Choiriah",
   namaPria: "Rusmana",
 
-  // Tanggal acara dalam format ISO 8601.
-  // WIB menggunakan zona waktu +07:00.
-  tanggalAcara: "2026-12-12T08:00:00+07:00",
+  // NAMA PADA BAGIAN PENUTUP
+  namaPenutupWanita: "Diah",
+  namaPenutupPria: "Rusmana",
 
+  // Tanggal acara dalam format ISO 8601 (WIB).
+  tanggalAcara: "2026-12-12T08:00:00+07:00",
   tanggalTampil: "Sabtu, 12 Desember 2026",
 
-  namaOrangTuaWanita: "Putri dari Bapak Arifin dan Ibu Lina",
-  namaOrangTuaPria: "Putra dari Bapak Endang Suharto dan Ibu Istiqomah",
+  namaOrangTuaWanita:
+    "Putri dari Bapak Arifin dan Ibu Lina",
+
+  namaOrangTuaPria:
+    "Putra dari Bapak Endang Suharto dan Ibu Istiqomah",
 
   akad: {
     tanggal: "Sabtu, 12 Desember 2026",
@@ -63,21 +77,24 @@ function setLink(id, url) {
 ======================================== */
 
 function tampilkanDataUndangan() {
-  const namaPasangan =
-    `${CONFIG.namaWanita} & ${CONFIG.namaPria}`;
 
-  // Nama dan tanggal pada sampul.
-  setText("coverNames", namaPasangan);
+  // NAMA PADA COVER
+  setText(
+    "coverNames",
+    `${CONFIG.namaCoverWanita} & ${CONFIG.namaCoverPria}`
+  );
+
   setText("coverDate", CONFIG.tanggalTampil);
 
-  // Nama dan tanggal pada bagian pembuka.
+
+  // NAMA PADA PEMBUKA ISI UNDANGAN
   const mainNames = document.getElementById("mainNames");
 
   if (mainNames) {
     mainNames.replaceChildren();
 
     mainNames.append(
-      document.createTextNode(CONFIG.namaWanita + " ")
+      document.createTextNode(CONFIG.namaPembukaWanita + " ")
     );
 
     const ampersand = document.createElement("span");
@@ -85,38 +102,46 @@ function tampilkanDataUndangan() {
 
     mainNames.append(
       ampersand,
-      document.createTextNode(" " + CONFIG.namaPria)
+      document.createTextNode(" " + CONFIG.namaPembukaPria)
     );
   }
 
   setText("mainDate", CONFIG.tanggalTampil);
 
-  // Informasi kedua mempelai.
+
+  // NAMA PADA BAGIAN KEDUA MEMPELAI
   setText("brideName", CONFIG.namaWanita);
   setText("groomName", CONFIG.namaPria);
 
   setText("brideParents", CONFIG.namaOrangTuaWanita);
   setText("groomParents", CONFIG.namaOrangTuaPria);
 
-  // Informasi akad nikah.
+
+  // INFORMASI AKAD NIKAH
   setText("akadDate", CONFIG.akad.tanggal);
   setText("akadTime", CONFIG.akad.waktu);
   setText("akadLocation", CONFIG.akad.lokasi);
   setLink("akadMap", CONFIG.akad.maps);
 
-  // Informasi resepsi.
+
+  // INFORMASI RESEPSI
   setText("receptionDate", CONFIG.resepsi.tanggal);
   setText("receptionTime", CONFIG.resepsi.waktu);
   setText("receptionLocation", CONFIG.resepsi.lokasi);
   setLink("receptionMap", CONFIG.resepsi.maps);
 
-  // Informasi amplop digital.
+
+  // INFORMASI AMPLOP DIGITAL
   setText("bankName", CONFIG.bank);
   setText("accountNumber", CONFIG.nomorRekening);
   setText("accountOwner", CONFIG.pemilikRekening);
 
-  // Nama pada bagian penutup.
-  setText("footerNames", namaPasangan);
+
+  // NAMA PADA BAGIAN PENUTUP
+  setText(
+    "footerNames",
+    `${CONFIG.namaPenutupWanita} & ${CONFIG.namaPenutupPria}`
+  );
 }
 
 
@@ -142,6 +167,7 @@ function tampilkanNamaTamu() {
    5. TOMBOL BUKA UNDANGAN
 ======================================== */
 
+
 function aturTombolBukaUndangan() {
   const openButton = document.getElementById("openInvitation");
   const cover = document.getElementById("cover");
@@ -151,26 +177,46 @@ function aturTombolBukaUndangan() {
     return;
   }
 
-  openButton.addEventListener("click", async function () {
-    cover.classList.add("hidden");
+  openButton.addEventListener("click", function () {
+    // Cegah tombol diproses berulang kali
+    if (openButton.disabled) {
+      return;
+    }
+
+    openButton.disabled = true;
+
+    // Mulai animasi penutupan sampul
+    cover.classList.remove("hidden");
+    cover.classList.add("cover-closing");
+
+    // Tampilkan halaman utama di balik sampul
     invitation.classList.remove("hidden");
+    invitation.classList.add("invitation-opening");
 
-    window.scrollTo({
-      top: 0,
-      behavior: "smooth"
-    });
-
-    // Mencoba memutar musik setelah tombol diklik.
-    // Musik tetap bisa diputar melalui tombol musik jika
-    // browser menolak pemutaran otomatis.
+    // Mulai musik setelah interaksi pengguna
     putarMusik();
+
+    // Tunggu animasi sampul selesai
+    setTimeout(() => {
+      cover.classList.add("hidden");
+      cover.classList.remove("cover-closing");
+
+      // Bersihkan kelas animasi pembukaan
+      invitation.classList.remove("invitation-opening");
+
+      // Aktifkan animasi saat halaman digeser
+      aktifkanScrollReveal();
+
+      // Kembalikan posisi scroll ke atas
+      window.scrollTo({
+        top: 0,
+        behavior: "auto"
+      });
+
+      openButton.disabled = false;
+    }, 900);
   });
 }
-
-
-/* ========================================
-   6. MUSIK LATAR
-======================================== */
 
 
 /* ========================================
@@ -237,6 +283,7 @@ if (musicButton && bgMusic) {
     perbaruiTampilanMusik(false);
   });
 }
+
 
 /* ========================================
    7. HITUNG MUNDUR PERNIKAHAN
@@ -357,7 +404,59 @@ if (copyButton) {
 
 
 /* ========================================
-   9. MENJALANKAN SEMUA FITUR
+   9. ANIMASI SCROLL REVEAL BERULANG
+======================================== */
+
+
+function aktifkanScrollReveal() {
+  const elemenAnimasi = document.querySelectorAll(
+    "#invitation .section, " +
+    "#invitation .hero, " +
+    "#invitation .couple, " +
+    "#invitation .countdown-section, " +
+    "#invitation .events, " +
+    "#invitation .gallery-section, " +
+    "#invitation .gift-section, " +
+    "#invitation .footer, " +
+    "#invitation .couple-container .person, " +
+    "#invitation .countdown > div, " +
+    "#invitation .event-card, " +
+    "#invitation .gallery img, " +
+    "#invitation .gift-card"
+  );
+
+  if (!("IntersectionObserver" in window)) {
+    elemenAnimasi.forEach((elemen) => {
+      elemen.classList.add("is-visible");
+    });
+    return;
+  }
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+        } else {
+          entry.target.classList.remove("is-visible");
+        }
+      });
+    },
+    {
+      threshold: 0.05,
+      rootMargin: "0px 0px -20px 0px"
+    }
+  );
+
+  elemenAnimasi.forEach((elemen) => {
+    elemen.classList.add("reveal-on-scroll");
+    observer.observe(elemen);
+  });
+}
+
+
+/* ========================================
+   10
 ======================================== */
 
 document.addEventListener("DOMContentLoaded", function () {
