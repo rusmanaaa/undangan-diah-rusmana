@@ -1,0 +1,288 @@
+```html
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f8f5ef">
+  <meta name="description" content="Undangan pernikahan Diah Choiriah dan Rusmana. Merupakan suatu kehormatan bagi kami jika Anda hadir.">
+
+  <title>Undangan Pernikahan | Diah Choiriah & Rusmana</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <!-- MUSIK LATAR -->
+    <audio id="bg-music" loop preload="none">
+        <source src="assets/music/Ludovico Einaudi - Nuvole Bianche.mp3" type="audio/mpeg">
+    </audio>
+
+  <!-- HALAMAN PEMBUKA -->
+  <section class="cover" id="cover">
+    <div class="cover-content">
+      <p class="eyebrow">THE WEDDING OF</p>
+
+      <h1 id="coverNames">Diah &amp; Rusmana</h1>
+
+      <p class="cover-date" id="coverDate">Sabtu, 12 Desember 2026</p>
+
+      <div class="cover-photo"></div>
+
+      <p class="cover-description">
+        Dengan penuh rasa syukur, kami mengundang Anda
+        untuk hadir di hari istimewa kami.
+      </p>
+
+      <p class="guest-label">Kepada Yth.</p>
+      <h2 id="guestName">Bapak/Ibu/Saudara/i</h2>
+
+      <button class="button button-gold" id="openInvitation" type="button">
+        <span aria-hidden="true">✉</span> Buka Undangan
+      </button>
+    </div>
+  </section>
+
+  <!-- ISI UNDANGAN -->
+  <main id="invitation" class="hidden">
+
+    <!-- KONTROL MUSIK -->
+    <nav class="music-control">
+      <button
+        id="musicButton"
+        class="music-button"
+        type="button"
+        aria-label="Putar musik"
+        aria-pressed="false"
+      >
+        ♫ <span id="musicLabel">Putar Musik</span>
+      </button>
+    </nav>
+
+    <!-- PEMBUKA -->
+    <section class="hero section">
+      <p class="eyebrow">ASSALAMUALAIKUM WARAHMATULLAHI WABARAKATUH</p>
+
+      <p class="intro">
+        Dengan memohon rahmat dan ridho Allah SWT,
+        kami bermaksud menyelenggarakan pernikahan putra-putri kami.
+      </p>
+
+      <div class="flourish" aria-hidden="true">❦</div>
+
+      <h1 id="mainNames">Diah Choiriah <span>&amp;</span> Rusmana</h1>
+
+      <p class="date-text" id="mainDate">Sabtu, 12 Desember 2026</p>
+
+      <p class="muted">
+        Merupakan kebahagiaan bagi kami apabila
+        Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.
+      </p>
+    </section>
+
+    <!-- MEMPELAI -->
+
+    <!-- MEMPELAI -->
+    <section class="couple section">
+      <p class="eyebrow">DENGAN PENUH CINTA</p>
+      <h2>Kedua Mempelai</h2>
+
+      <p class="muted prewedding-description">
+        Dua hati, satu tujuan, dan perjalanan baru yang akan kami mulai bersama.
+      </p>
+
+      <div class="prewedding-container">
+        <img
+          src="assets/prewedding.jpeg"
+          alt=""
+          class="prewedding-photo"
+          loading="lazy"
+        >
+      </div>
+
+      <div class="couple-names">
+        <article class="person">
+          <h3 id="brideName">Diah Choiriah</h3>
+          <p id="brideParents">Putri dari Bapak Arifin dan Ibu Lina</p>
+        </article>
+
+        <div class="ampersand" aria-hidden="true">&amp;</div>
+
+        <article class="person">
+          <h3 id="groomName">Rusmana</h3>
+          <p id="groomParents">Putra dari Bapak Endang Suharto dan Ibu Istiqomah</p>
+        </article>
+      </div>
+    </section>
+
+
+    <!-- HITUNG MUNDUR -->
+    <section class="countdown-section section">
+      <p class="eyebrow">MENUJU HARI BAHAGIA</p>
+      <h2>Menghitung Hari</h2>
+
+      <div class="countdown">
+        <div>
+          <strong id="days">00</strong>
+          <span>Hari</span>
+        </div>
+
+        <div>
+          <strong id="hours">00</strong>
+          <span>Jam</span>
+        </div>
+
+        <div>
+          <strong id="minutes">00</strong>
+          <span>Menit</span>
+        </div>
+
+        <div>
+          <strong id="seconds">00</strong>
+          <span>Detik</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACARA -->
+    <section class="events section">
+      <p class="eyebrow">CATAT TANGGALNYA</p>
+      <h2>Rangkaian Acara</h2>
+
+      <div class="event-grid">
+        <article class="event-card">
+          <div class="event-icon" aria-hidden="true">♡</div>
+
+          <h3>Akad Nikah</h3>
+          <p id="akadDate">Sabtu, 12 Desember 2026</p>
+          <p id="akadTime">10.00 WIB – 12.00 WIB</p>
+          <p class="event-location" id="akadLocation">
+            Kp. Pitara, Jl. Wadas Raya RT. 005 RW. 015 NO. 08
+          </p>
+
+          <a
+            id="akadMap"
+            class="button button-outline"
+            href="https://maps.google.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Lihat Lokasi
+          </a>
+        </article>
+
+        <article class="event-card">
+          <div class="event-icon" aria-hidden="true">✧</div>
+
+          <h3>Resepsi</h3>
+          <p id="receptionDate">Sabtu, 12 Desember 2026</p>
+          <p id="receptionTime">12.00 WIB–selesai</p>
+          <p class="event-location" id="receptionLocation">
+            Kp. Pitara, Jl. Wadas Raya RT. 005 RW. 015 NO. 08
+          </p>
+
+          <a
+            id="receptionMap"
+            class="button button-outline"
+            href="https://maps.google.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Lihat Lokasi
+          </a>
+        </article>
+      </div>
+    </section>
+
+    <!-- GALERI FOTO -->
+    <section class="gallery-section section">
+      <p class="eyebrow">MOMEN KAMI</p>
+      <h2>Galeri Foto</h2>
+
+      <p class="muted">
+        Sepenggal cerita menuju hari istimewa kami.
+      </p>
+
+      <div class="gallery">
+        <img
+          src="assets/foto1.jpeg"
+          alt=""
+          loading="lazy"
+        >
+
+        <img
+          src="assets/foto2.jpeg"
+          alt=""
+          loading="lazy"
+        >
+
+        <img
+          src="assets/foto3.jpeg"
+          alt=""
+          loading="lazy"
+        >
+      </div>
+    </section>
+
+    <!-- AMPLOP DIGITAL -->
+    <section class="gift-section section">
+      <p class="eyebrow">TANDA KASIH</p>
+      <h2>Amplop Digital</h2>
+
+      <p class="muted">
+        Doa restu Anda merupakan hadiah terindah bagi kami.
+        Namun, apabila ingin memberikan tanda kasih,
+        Anda dapat menggunakan informasi berikut.
+      </p>
+
+      <div class="gift-card">
+        <div class="gift-icon" aria-hidden="true">♡</div>
+
+        <p class="bank-name" id="bankName">Bank BTN</p>
+        <p class="account-number" id="accountNumber">5501580004232</p>
+        <p id="accountOwner">RUSMANA</p>
+
+        <button
+          id="copyAccount"
+          class="button button-outline"
+          type="button"
+        >
+          Salin Nomor Rekening
+        </button>
+
+        <p
+          id="copyMessage"
+          class="copy-message"
+          aria-live="polite"
+        ></p>
+      </div>
+    </section>
+
+    <!-- PENUTUP -->
+    <footer class="footer section">
+      <div class="flourish" aria-hidden="true">❦</div>
+
+      <p>
+        Merupakan kehormatan dan kebahagiaan bagi kami
+        apabila Bapak/Ibu/Saudara/i berkenan hadir.
+      </p>
+
+      <p>Terima kasih atas doa dan restunya.</p>
+
+      <h2 id="footerNames">Diah &amp; Rusmana</h2>
+
+      <p class="eyebrow">
+        WASSALAMUALAIKUM WARAHMATULLAHI WABARAKATUH
+      </p>
+    </footer>
+
+  </main>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
+```
