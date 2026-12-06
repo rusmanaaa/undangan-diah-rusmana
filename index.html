@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -27,7 +26,11 @@
     <div class="cover-content">
       <p class="eyebrow">THE WEDDING OF</p>
 
-      <h1 id="coverNames">Diah &amp; Rusmana</h1>
+      <h1 id="coverNames">
+        <span class="name-animate name-first">Diah</span>
+        <span class="name-ampersand">&amp;</span>
+        <span class="name-animate name-second">Rusmana</span>
+      </h1>
 
       <p class="cover-date" id="coverDate">Sabtu, 12 Desember 2026</p>
 
@@ -95,30 +98,47 @@
         Dua hati, satu tujuan, dan perjalanan baru yang akan kami mulai bersama.
       </p>
 
-      <div class="prewedding-container">
-        <img
-          src="assets/prewedding.jpeg"
-          alt=""
-          class="prewedding-photo"
-          loading="lazy"
-        >
-      </div>
+      
+<div class="couple-container">
 
-      <div class="couple-names">
-        <article class="person">
-          <h3 id="brideName">Diah Choiriah</h3>
-          <p id="brideParents">Putri dari Bapak Arifin dan Ibu Lina</p>
-        </article>
+  <!-- MEMPELAI WANITA -->
+  <article class="person">
+    <div class="prewedding-container">
+      <img
+        src="assets/diah.jpeg"
+        alt="Foto Diah Choiriah"
+        class="prewedding-photo"
+        loading="lazy"
+      >
+    </div>
 
-        <div class="ampersand" aria-hidden="true">&amp;</div>
+    <h3 id="brideName">Diah Choiriah</h3>
+    <p id="brideParents">
+      Putri dari Bapak Arifin dan Ibu Lina
+    </p>
+  </article>
 
-        <article class="person">
-          <h3 id="groomName">Rusmana</h3>
-          <p id="groomParents">Putra dari Bapak Endang Suharto dan Ibu Istiqomah</p>
-        </article>
-      </div>
-    </section>
+  <!-- PEMISAH -->
+  <div class="ampersand" aria-hidden="true">&amp;</div>
 
+  <!-- MEMPELAI PRIA -->
+  <article class="person">
+    <div class="prewedding-container">
+      <img
+        src="assets/rusmana.jpeg"
+        alt="Foto Rusmana"
+        class="prewedding-photo"
+        loading="lazy"
+      >
+    </div>
+
+    <h3 id="groomName">Rusmana</h3>
+    <p id="groomParents">
+      Putra dari Bapak Endang Suharto dan Ibu Istiqomah
+    </p>
+  </article>
+
+</div>
 
     <!-- HITUNG MUNDUR -->
     <section class="countdown-section section">
@@ -198,35 +218,47 @@
       </div>
     </section>
 
-    <!-- GALERI FOTO -->
-    <section class="gallery-section section">
-      <p class="eyebrow">MOMEN KAMI</p>
-      <h2>Galeri Foto</h2>
+    
+<!-- GALERI FOTO -->
+<section class="gallery-section section">
+  <p class="eyebrow">MOMEN KAMI</p>
+  <h2>Galeri Foto</h2>
 
-      <p class="muted">
-        Sepenggal cerita menuju hari istimewa kami.
-      </p>
+  <p class="muted">
+    Sepenggal cerita menuju hari istimewa kami.
+  </p>
 
-      <div class="gallery">
-        <img
-          src="assets/foto1.jpeg"
-          alt=""
-          loading="lazy"
-        >
+  <div class="gallery">
+    <img
+      src="assets/foto1.jpeg"
+      alt="Foto momen pertama"
+      loading="lazy"
+      class="gallery-reveal"
+    >
 
-        <img
-          src="assets/foto2.jpeg"
-          alt=""
-          loading="lazy"
-        >
+    <img
+      src="assets/foto2.jpeg"
+      alt="Foto momen kedua"
+      loading="lazy"
+      class="gallery-reveal"
+    >
 
-        <img
-          src="assets/foto3.jpeg"
-          alt=""
-          loading="lazy"
-        >
-      </div>
-    </section>
+    <img
+      src="assets/foto3.jpeg"
+      alt="Foto momen ketiga"
+      loading="lazy"
+      class="gallery-reveal"
+    >
+
+    <img
+      src="assets/foto4.jpeg"
+      alt="Foto momen keempat"
+      loading="lazy"
+      class="gallery-reveal"
+    >
+  </div>
+</section>
+
 
     <!-- AMPLOP DIGITAL -->
     <section class="gift-section section">
