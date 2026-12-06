@@ -608,6 +608,7 @@ p {
   color: #dfc99d;
 }
 
+
 /* ========================================
    12. RESPONSIVE TABLET DAN HP
 ======================================== */
@@ -641,13 +642,21 @@ p {
     max-width: 500px;
   }
 
+  /* Galeri tablet: satu foto per baris */
   .gallery {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 100%;
+    max-width: 100%;
   }
 
   .gallery img {
-    height: auto;
+    width: 100%;
+    height: 75vh;
+    height: 75svh;
+    object-fit: cover;
+    object-position: center;
     border-width: 4px;
   }
 }
@@ -715,12 +724,17 @@ p {
     font-size: 0.68rem;
   }
 
+  /* Galeri HP: satu foto memenuhi sebagian besar layar */
   .gallery {
-    gap: 9px;
+    gap: 14px;
   }
 
   .gallery img {
-    height: 180px;
+    width: 100%;
+    height: 85vh;
+    height: 85svh;
+    object-fit: cover;
+    object-position: center;
     border-width: 3px;
   }
 
@@ -732,6 +746,7 @@ p {
     font-size: 1.05rem;
   }
 }
+
 
 /* ========================================
    13. AKSESIBILITAS
@@ -1099,11 +1114,6 @@ a:focus-visible {
    16. ANIMASI NAMA MEMPELAI
 ======================================== */
 
-
-/* ========================================
-   16. ANIMASI NAMA MEMPELAI
-======================================== */
-
 #coverNames .name-animate,
 #coverNames .name-ampersand {
   display: inline-block;
@@ -1262,5 +1272,29 @@ a:focus-visible {
   .gallery img:active {
     transform: none;
     filter: none;
+  }
+}
+
+
+/* ========================================
+   20. PENYESUAIAN GALERI HP
+======================================== */
+
+@media (max-width: 480px) {
+  #invitation .gallery {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  #invitation .gallery img {
+    display: block;
+    width: 100%;
+    height: 85vh;
+    height: 85svh;
+    max-width: 100%;
+    object-fit: cover;
+    object-position: center;
+    box-sizing: border-box;
   }
 }
