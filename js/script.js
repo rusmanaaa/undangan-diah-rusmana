@@ -10,7 +10,7 @@ const CONFIG = {
   namaCoverPria: "Rusmana",
 
   // NAMA PADA PEMBUKA ISI UNDANGAN
-  namaPembukaWanita: "Diah Choiriah",
+  namaPembukaWanita: "Diah",
   namaPembukaPria: "Rusmana",
 
   // NAMA PADA BAGIAN KEDUA MEMPELAI
